@@ -69,8 +69,25 @@
                 <canvas id="editorCanvas"
                         width="600"
                         height="600"
-                        aria-label="Selected photo preview">
+                        tabindex="0"
+                        aria-label="Photo editor"
+                        aria-describedby="editorInstructions">
+
+                    Your browser does not support Canvas.
+
                 </canvas>
+
+            </div>
+
+            <!-- Editor Instructions -->
+            <div class="editor-instructions"
+                id="editorInstructions">
+
+                <i data-lucide="move"></i>
+
+                <span>
+                    Drag to reposition · Scroll to zoom
+                </span>
 
             </div>
 

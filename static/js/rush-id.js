@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     initializePhotoUpload();
     initializePhotoEditor();
+    initializePhotoDragging();
+    initializeMouseWheelZoom();
+    initializeKeyboardControls();
 
 });
 
@@ -320,7 +323,7 @@ function formatFileSize(bytes) {
 
 
 /**
- * Draw Photo on Editor Canvas
+ * Render Photo Editor Canvas
  */
 function drawEditorCanvas() {
 
@@ -344,9 +347,13 @@ function drawEditorCanvas() {
         return;
     }
 
-    /**
-     * White Background
-     */
+    // Calculate image dimensions
+    const dimensions = getPhotoDimensions();
+
+    // Apply positioning boundaries
+    constrainPhotoPosition();
+
+    // White background
     context.fillStyle = "#ffffff";
 
     context.fillRect(
@@ -356,52 +363,40 @@ function drawEditorCanvas() {
         canvas.height
     );
 
-
-    /**
-     * Maintain Original Aspect Ratio
-     */
-    const scale = Math.min(
-        canvas.width / image.naturalWidth,
-        canvas.height / image.naturalHeight
-    );
-
-    const width =
-        image.naturalWidth * scale;
-
-    const height =
-        image.naturalHeight * scale;
-
-
-    /**
-     * Apply Image Transformations
-     */
+    // Save original canvas state
     context.save();
 
+    // Apply photo position
     context.translate(
         canvas.width / 2 + rushIdState.offsetX,
         canvas.height / 2 + rushIdState.offsetY
     );
 
+    // Apply rotation
     context.rotate(
         rushIdState.rotation * Math.PI / 180
     );
 
+    // Apply zoom and flipping
     context.scale(
         rushIdState.flipX * rushIdState.zoom,
         rushIdState.flipY * rushIdState.zoom
     );
 
+    // High quality rendering
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = "high";
 
+    // Draw image
     context.drawImage(
         image,
-        -width / 2,
-        -height / 2,
-        width,
-        height
+        -dimensions.width / 2,
+        -dimensions.height / 2,
+        dimensions.width,
+        dimensions.height
     );
 
+    // Restore canvas state
     context.restore();
 
 }
@@ -733,5 +728,391 @@ function resetPhotoAdjustments() {
     resetImageState();
 
     drawEditorCanvas();
+
+}
+
+/**
+ * Calculate Displayed Photo Dimensions
+ */
+function getPhotoDimensions() {
+
+    const canvas =
+        document.getElementById("editorCanvas");
+
+    const image = rushIdState.originalImage;
+
+    if (!image) {
+        return null;
+    }
+
+    const rotatedSideways =
+        rushIdState.rotation % 180 !== 0;
+
+    const originalWidth = image.naturalWidth;
+
+    const originalHeight = image.naturalHeight;
+
+    const rotatedWidth = rotatedSideways
+        ? originalHeight
+        : originalWidth;
+
+    const rotatedHeight = rotatedSideways
+        ? originalWidth
+        : originalHeight;
+
+    const scale = Math.min(
+        canvas.width / rotatedWidth,
+        canvas.height / rotatedHeight
+    );
+
+    return {
+
+        width: originalWidth * scale,
+
+        height: originalHeight * scale,
+
+        displayedWidth:
+            rotatedWidth * scale * rushIdState.zoom,
+
+        displayedHeight:
+            rotatedHeight * scale * rushIdState.zoom
+
+    };
+
+}
+
+/**
+ * Restrict Photo Movement
+ */
+function constrainPhotoPosition() {
+
+    const canvas =
+        document.getElementById("editorCanvas");
+
+    const dimensions = getPhotoDimensions();
+
+    if (!dimensions) {
+        return;
+    }
+
+    const maxOffsetX = Math.abs(
+        dimensions.displayedWidth - canvas.width
+    ) / 2;
+
+    const maxOffsetY = Math.abs(
+        dimensions.displayedHeight - canvas.height
+    ) / 2;
+
+    rushIdState.offsetX = Math.max(
+        -maxOffsetX,
+        Math.min(maxOffsetX, rushIdState.offsetX)
+    );
+
+    rushIdState.offsetY = Math.max(
+        -maxOffsetY,
+        Math.min(maxOffsetY, rushIdState.offsetY)
+    );
+
+}
+
+/**
+ * Initialize Photo Dragging
+ * Supports mouse, touchscreen and stylus
+ */
+function initializePhotoDragging() {
+
+    const canvas =
+        document.getElementById("editorCanvas");
+
+    if (!canvas) {
+        return;
+    }
+
+    let activePointerId = null;
+
+    let startX = 0;
+    let startY = 0;
+
+    let initialOffsetX = 0;
+    let initialOffsetY = 0;
+
+
+    /**
+     * Start Dragging
+     */
+    canvas.addEventListener(
+        "pointerdown",
+        function (event) {
+
+            if (!rushIdState.originalImage) {
+                return;
+            }
+
+            if (activePointerId !== null) {
+                return;
+            }
+
+            if (!event.isPrimary || event.button !== 0) {
+                return;
+            }
+
+            event.preventDefault();
+
+            canvas.focus({
+                preventScroll: true
+            });
+
+            activePointerId = event.pointerId;
+
+            startX = event.clientX;
+            startY = event.clientY;
+
+            initialOffsetX = rushIdState.offsetX;
+            initialOffsetY = rushIdState.offsetY;
+
+            canvas.setPointerCapture(event.pointerId);
+
+            canvas.classList.add("is-dragging");
+
+        }
+    );
+
+
+    /**
+     * Move Photo
+     */
+    canvas.addEventListener(
+        "pointermove",
+        function (event) {
+
+            if (activePointerId !== event.pointerId) {
+                return;
+            }
+
+            if (!rushIdState.originalImage) {
+                return;
+            }
+
+            const rect = canvas.getBoundingClientRect();
+
+            const scaleX = canvas.width / rect.width;
+
+            const scaleY = canvas.height / rect.height;
+
+            const deltaX =
+                (event.clientX - startX) * scaleX;
+
+            const deltaY =
+                (event.clientY - startY) * scaleY;
+
+            rushIdState.offsetX =
+                initialOffsetX + deltaX;
+
+            rushIdState.offsetY =
+                initialOffsetY + deltaY;
+
+            drawEditorCanvas();
+
+        }
+    );
+
+
+    /**
+     * Stop Dragging
+     */
+    function stopDragging(event) {
+
+        if (activePointerId !== event.pointerId) {
+            return;
+        }
+
+        activePointerId = null;
+
+        canvas.classList.remove("is-dragging");
+
+        if (canvas.hasPointerCapture(event.pointerId)) {
+
+            canvas.releasePointerCapture(event.pointerId);
+
+        }
+
+    }
+
+    canvas.addEventListener(
+        "pointerup",
+        stopDragging
+    );
+
+    canvas.addEventListener(
+        "pointercancel",
+        stopDragging
+    );
+
+    canvas.addEventListener(
+        "lostpointercapture",
+        stopDragging
+    );
+
+
+    /**
+     * Double Click to Reset
+     */
+    canvas.addEventListener(
+        "dblclick",
+        function () {
+
+            if (!rushIdState.originalImage) {
+                return;
+            }
+
+            resetPhotoAdjustments();
+
+        }
+    );
+
+}
+
+/**
+ * Initialize Mouse Wheel Zoom
+ */
+function initializeMouseWheelZoom() {
+
+    const canvas =
+        document.getElementById("editorCanvas");
+
+    if (!canvas) {
+        return;
+    }
+
+    canvas.addEventListener(
+        "wheel",
+        function (event) {
+
+            if (!rushIdState.originalImage) {
+                return;
+            }
+
+            // Preserve browser zoom shortcuts
+            if (event.ctrlKey || event.metaKey) {
+                return;
+            }
+
+            if (event.deltaY === 0) {
+                return;
+            }
+
+            event.preventDefault();
+
+            const currentZoom = Math.round(
+                rushIdState.zoom * 100
+            );
+
+            const zoomStep = event.shiftKey ? 1 : 5;
+
+            const newZoom = event.deltaY < 0
+                ? currentZoom + zoomStep
+                : currentZoom - zoomStep;
+
+            updatePhotoZoom(newZoom);
+
+        },
+        {
+            passive: false
+        }
+    );
+
+}
+
+/**
+ * Initialize Keyboard Controls
+ */
+function initializeKeyboardControls() {
+
+    const canvas =
+        document.getElementById("editorCanvas");
+
+    if (!canvas) {
+        return;
+    }
+
+    canvas.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (!rushIdState.originalImage) {
+                return;
+            }
+
+            if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.altKey
+            ) {
+                return;
+            }
+
+            const step = event.shiftKey ? 10 : 1;
+
+            switch (event.key) {
+
+                case "ArrowLeft":
+
+                    rushIdState.offsetX -= step;
+
+                    break;
+
+                case "ArrowRight":
+
+                    rushIdState.offsetX += step;
+
+                    break;
+
+                case "ArrowUp":
+
+                    rushIdState.offsetY -= step;
+
+                    break;
+
+                case "ArrowDown":
+
+                    rushIdState.offsetY += step;
+
+                    break;
+
+                case "+":
+                case "=":
+
+                    updatePhotoZoom(
+                        Math.round(rushIdState.zoom * 100) + 5
+                    );
+
+                    break;
+
+                case "-":
+
+                    updatePhotoZoom(
+                        Math.round(rushIdState.zoom * 100) - 5
+                    );
+
+                    break;
+
+                case "0":
+
+                    resetPhotoAdjustments();
+
+                    break;
+
+                default:
+
+                    return;
+
+            }
+
+            event.preventDefault();
+
+            drawEditorCanvas();
+
+        }
+    );
 
 }
