@@ -16,9 +16,16 @@
     <!-- Body -->
     <div class="app-card-body">
 
+        <!-- Hidden File Input -->
+        <input type="file"
+            id="photoInput"
+            accept="image/jpeg,image/png,image/webp"
+            hidden>
+
+
         <!-- Upload Area -->
         <div class="photo-upload-zone"
-             id="photoDropzone">
+            id="photoDropzone">
 
             <div class="upload-icon">
 
@@ -40,8 +47,7 @@
 
             <button type="button"
                     class="btn btn-primary btn-sm"
-                    id="browsePhotoBtn"
-                    disabled>
+                    id="browsePhotoBtn">
 
                 <i data-lucide="folder-open"></i>
                 Browse Files
@@ -49,9 +55,77 @@
             </button>
 
             <p class="upload-formats">
-                JPG, PNG, WEBP
+                JPG, PNG, WEBP · Max 20 MB
             </p>
 
+        </div>
+
+
+        <!-- Uploaded Photo Preview -->
+        <div id="uploadedPhotoContainer" hidden>
+
+            <div class="uploaded-photo-wrapper">
+
+                <canvas id="editorCanvas"
+                        width="600"
+                        height="600"
+                        aria-label="Selected photo preview">
+                </canvas>
+
+            </div>
+
+
+            <!-- Photo Information -->
+            <div class="photo-information">
+
+                <div class="photo-file-name"
+                    id="photoFileName">
+                </div>
+
+                <div class="photo-file-details">
+
+                    <span id="photoDimensions"></span>
+
+                    <span id="photoFileSize"></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Photo Actions -->
+            <div class="photo-actions">
+
+                <button type="button"
+                        class="btn btn-outline-primary btn-sm"
+                        id="replacePhotoBtn">
+
+                    <i data-lucide="image-plus"></i>
+
+                    Replace
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline-danger btn-sm"
+                        id="removePhotoBtn">
+
+                    <i data-lucide="trash-2"></i>
+
+                    Remove
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Upload Error -->
+        <div class="photo-upload-error"
+            id="photoUploadError"
+            role="alert"
+            hidden>
         </div>
 
 

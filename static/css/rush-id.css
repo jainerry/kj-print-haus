@@ -588,3 +588,145 @@
     }
 
 }
+
+/* =========================================
+   PHOTO UPLOAD INTERACTIONS
+========================================= */
+
+.photo-upload-zone {
+    cursor: pointer;
+}
+
+.photo-upload-zone:hover {
+    background: #eff6ff;
+    border-color: var(--primary);
+}
+
+.photo-upload-zone:hover .upload-icon {
+    transform: translateY(-4px);
+}
+
+.upload-icon {
+    transition: transform 0.25s ease;
+}
+
+.photo-upload-zone.drag-active {
+    background: #dbeafe;
+    border-color: var(--primary);
+    border-style: solid;
+
+    transform: scale(1.02);
+}
+
+.photo-upload-zone.drag-active .upload-icon {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.photo-upload-zone[hidden],
+#uploadedPhotoContainer[hidden],
+.photo-upload-error[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   UPLOADED PHOTO
+========================================= */
+
+.uploaded-photo-wrapper {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    background-color: #f8fafc;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+#editorCanvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: #ffffff;
+}
+
+/* =========================================
+   PHOTO INFORMATION
+========================================= */
+
+.photo-information {
+    padding: 12px 0;
+}
+
+.photo-file-name {
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    margin-bottom: 6px;
+}
+
+.photo-file-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   PHOTO ACTIONS
+========================================= */
+
+.photo-actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.photo-actions .btn {
+    padding: 9px 6px;
+    font-size: 12px;
+}
+
+.photo-actions .btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* =========================================
+   UPLOAD ERROR
+========================================= */
+
+.photo-upload-error {
+    padding: 12px;
+    margin-top: 14px;
+
+    background: #fef2f2;
+    color: #b91c1c;
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
