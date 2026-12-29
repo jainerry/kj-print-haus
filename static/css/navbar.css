@@ -1,0 +1,393 @@
+/* =========================================
+   KJ PRINT HAUS
+   Top Navigation
+========================================= */
+
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    min-height: var(--navbar-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 0 28px;
+
+    background: var(--white);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================================
+   LEFT NAVIGATION
+========================================= */
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.app-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    font-size: 13px;
+}
+
+.app-breadcrumb li {
+    display: flex;
+    align-items: center;
+}
+
+.app-breadcrumb a {
+    display: flex;
+    align-items: center;
+
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.app-breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.app-breadcrumb a svg {
+    width: 17px;
+    height: 17px;
+}
+
+.breadcrumb-parent {
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.breadcrumb-separator svg {
+    width: 14px;
+    height: 14px;
+
+    color: var(--text-muted);
+}
+
+.breadcrumb-current {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* =========================================
+   RIGHT NAVIGATION
+========================================= */
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    flex-shrink: 0;
+}
+
+.navbar-divider {
+    width: 1px;
+    height: 30px;
+
+    background: var(--border-color);
+}
+
+/* =========================================
+   DATE AND TIME
+========================================= */
+
+.navbar-datetime {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.datetime-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--primary);
+}
+
+.datetime-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.datetime-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#currentDate {
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+}
+
+#currentTime {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   NAVIGATION ICON BUTTONS
+========================================= */
+
+.navbar-icon-btn {
+    width: 38px;
+    height: 38px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.navbar-icon-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.navbar-icon-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+}
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.profile-toggle {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 5px 8px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+
+    cursor: pointer;
+    text-align: left;
+
+    transition: var(--transition);
+}
+
+.profile-toggle:hover,
+.profile-toggle.show {
+    background: #f8fafc;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #3b82f6,
+        #1d4ed8
+    );
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    flex-shrink: 0;
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profile-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.profile-role {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.profile-chevron {
+    width: 16px;
+    height: 16px;
+
+    color: var(--text-secondary);
+
+    transition: transform 0.2s ease;
+}
+
+.profile-toggle.show .profile-chevron {
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   PROFILE DROPDOWN
+========================================= */
+
+.profile-dropdown {
+    width: 240px;
+
+    padding: 8px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.12);
+}
+
+.profile-dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+}
+
+.profile-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px 12px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--text-primary);
+
+    transition: var(--transition);
+}
+
+.profile-dropdown .dropdown-item:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.profile-dropdown .dropdown-item:disabled {
+    opacity: 0.55;
+}
+
+.profile-dropdown .dropdown-item svg {
+    width: 17px;
+    height: 17px;
+}
+
+.profile-dropdown .dropdown-divider {
+    margin: 6px 0;
+    border-color: var(--border-color);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .navbar-datetime,
+    .navbar-datetime + .navbar-divider {
+        display: none;
+    }
+
+}
+
+@media (max-width: 991.98px) {
+
+    .app-navbar {
+        min-height: 60px;
+        padding: 0 18px;
+    }
+
+    .navbar-right {
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .profile-details,
+    .profile-chevron,
+    .navbar-divider {
+        display: none;
+    }
+
+    .app-navbar {
+        padding: 0 16px;
+    }
+
+    .profile-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .profile-toggle {
+        padding: 0;
+    }
+
+    .app-breadcrumb {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .app-breadcrumb .breadcrumb-parent,
+    .app-breadcrumb li:nth-child(2) {
+        display: none;
+    }
+
+    .navbar-right {
+        gap: 5px;
+    }
+
+    .navbar-icon-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+}

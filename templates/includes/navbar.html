@@ -1,0 +1,183 @@
+<header class="app-navbar">
+
+    <!-- Left Navigation -->
+    <div class="navbar-left">
+
+        <nav aria-label="Breadcrumb">
+
+            <ol class="app-breadcrumb">
+
+                <li>
+                    <a href="{% url 'rush_id:index' %}"
+                       aria-label="Home">
+
+                        <i data-lucide="house"></i>
+
+                    </a>
+                </li>
+
+                <li class="breadcrumb-separator">
+                    <i data-lucide="chevron-right"></i>
+                </li>
+
+                <li class="breadcrumb-parent">
+                    {{ breadcrumb_parent|default:"Printing Tools" }}
+                </li>
+
+                <li class="breadcrumb-separator">
+                    <i data-lucide="chevron-right"></i>
+                </li>
+
+                <li class="breadcrumb-current"
+                    aria-current="page">
+
+                    {{ page_title|default:"Rush ID Generator" }}
+
+                </li>
+
+            </ol>
+
+        </nav>
+
+    </div>
+
+
+    <!-- Right Navigation -->
+    <div class="navbar-right">
+
+        <!-- Live Date and Time -->
+        <div class="navbar-datetime">
+
+            <div class="datetime-icon">
+                <i data-lucide="calendar-days"></i>
+            </div>
+
+            <div class="datetime-details">
+
+                <span id="currentDate">
+                    Loading date...
+                </span>
+
+                <span id="currentTime">
+                    --:--:--
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="navbar-divider"></div>
+
+
+        <!-- Fullscreen Button -->
+        <button type="button"
+                class="navbar-icon-btn"
+                id="fullscreenToggle"
+                title="Enter fullscreen"
+                aria-label="Enter fullscreen">
+
+            <i data-lucide="maximize"></i>
+
+        </button>
+
+
+        <div class="navbar-divider"></div>
+
+
+        <!-- User Profile -->
+        <div class="dropdown">
+
+            <button type="button"
+                    class="profile-toggle"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    aria-label="Open profile menu">
+
+                <div class="profile-avatar">
+                    JO
+                </div>
+
+                <div class="profile-details">
+
+                    <span class="profile-name">
+                        Jainerry
+                    </span>
+
+                    <span class="profile-role">
+                        Administrator
+                    </span>
+
+                </div>
+
+                <i data-lucide="chevron-down"
+                   class="profile-chevron"></i>
+
+            </button>
+
+
+            <!-- Profile Dropdown -->
+            <div class="dropdown-menu dropdown-menu-end
+                        profile-dropdown">
+
+                <div class="profile-dropdown-header">
+
+                    <div class="profile-avatar">
+                        JO
+                    </div>
+
+                    <div>
+
+                        <div class="profile-name">
+                            Jainerry Olediana
+                        </div>
+
+                        <div class="profile-role">
+                            Administrator
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="dropdown-divider"></div>
+
+                <button class="dropdown-item"
+                        type="button"
+                        disabled>
+
+                    <i data-lucide="user-round"></i>
+
+                    My Profile
+
+                </button>
+
+                <button class="dropdown-item"
+                        type="button"
+                        disabled>
+
+                    <i data-lucide="settings"></i>
+
+                    Account Settings
+
+                </button>
+
+                <div class="dropdown-divider"></div>
+
+                <button class="dropdown-item text-danger"
+                        type="button"
+                        disabled>
+
+                    <i data-lucide="log-out"></i>
+
+                    Sign Out
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
