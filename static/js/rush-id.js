@@ -6,6 +6,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     initializePhotoUpload();
+    initializePhotoEditor();
 
 });
 
@@ -228,6 +229,8 @@ function handlePhotoUpload(file) {
 
         updatePhotoInformation();
 
+        setEditingToolsEnabled(true);
+
         drawEditorCanvas();
 
     };
@@ -439,6 +442,8 @@ function removePhoto() {
 
     resetImageState();
 
+    setEditingToolsEnabled(false);
+
     drawEditorCanvas();
 
     document.getElementById(
@@ -496,5 +501,237 @@ function hidePhotoError() {
     errorContainer.textContent = "";
 
     errorContainer.hidden = true;
+
+}
+
+/**
+ * Enable or Disable Photo Editing Tools
+ */
+function setEditingToolsEnabled(enabled) {
+
+    const tools = [
+        "rotateLeftBtn",
+        "rotateRightBtn",
+        "flipHorizontalBtn",
+        "flipVerticalBtn",
+        "resetPhotoBtn",
+        "photoZoom"
+    ];
+
+    tools.forEach(function (id) {
+
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.disabled = !enabled;
+        }
+
+    });
+
+}
+
+/**
+ * Initialize Photo Editing Controls
+ */
+function initializePhotoEditor() {
+
+    const rotateLeftBtn =
+        document.getElementById("rotateLeftBtn");
+
+    const rotateRightBtn =
+        document.getElementById("rotateRightBtn");
+
+    const flipHorizontalBtn =
+        document.getElementById("flipHorizontalBtn");
+
+    const flipVerticalBtn =
+        document.getElementById("flipVerticalBtn");
+
+    const resetPhotoBtn =
+        document.getElementById("resetPhotoBtn");
+
+    const photoZoom =
+        document.getElementById("photoZoom");
+
+
+    /**
+     * Initially disable editing tools
+     */
+    setEditingToolsEnabled(false);
+
+
+    /**
+     * Rotate Left
+     */
+    rotateLeftBtn.addEventListener("click", function () {
+
+        rotatePhoto(-90);
+
+    });
+
+
+    /**
+     * Rotate Right
+     */
+    rotateRightBtn.addEventListener("click", function () {
+
+        rotatePhoto(90);
+
+    });
+
+
+    /**
+     * Flip Horizontally
+     */
+    flipHorizontalBtn.addEventListener(
+        "click",
+        function () {
+
+            flipPhoto("horizontal");
+
+        }
+    );
+
+
+    /**
+     * Flip Vertically
+     */
+    flipVerticalBtn.addEventListener(
+        "click",
+        function () {
+
+            flipPhoto("vertical");
+
+        }
+    );
+
+
+    /**
+     * Reset Photo
+     */
+    resetPhotoBtn.addEventListener("click", function () {
+
+        resetPhotoAdjustments();
+
+    });
+
+
+    /**
+     * Zoom Slider
+     */
+    photoZoom.addEventListener("input", function () {
+
+        updatePhotoZoom(Number(this.value));
+
+    });
+
+}
+
+/**
+ * Rotate Photo
+ */
+function rotatePhoto(degrees) {
+
+    if (!rushIdState.originalImage) {
+        return;
+    }
+
+    rushIdState.rotation =
+        (rushIdState.rotation + degrees + 360) % 360;
+
+    drawEditorCanvas();
+
+}
+
+/**
+ * Flip Photo
+ */
+function flipPhoto(direction) {
+
+    if (!rushIdState.originalImage) {
+        return;
+    }
+
+    const rotatedSideways =
+        rushIdState.rotation % 180 !== 0;
+
+    if (direction === "horizontal") {
+
+        if (rotatedSideways) {
+
+            rushIdState.flipY *= -1;
+
+        } else {
+
+            rushIdState.flipX *= -1;
+
+        }
+
+    }
+
+    if (direction === "vertical") {
+
+        if (rotatedSideways) {
+
+            rushIdState.flipX *= -1;
+
+        } else {
+
+            rushIdState.flipY *= -1;
+
+        }
+
+    }
+
+    drawEditorCanvas();
+
+}
+
+/**
+ * Update Photo Zoom
+ */
+function updatePhotoZoom(percentage) {
+
+    if (!rushIdState.originalImage) {
+        return;
+    }
+
+    const zoomSlider =
+        document.getElementById("photoZoom");
+
+    const zoomLabel =
+        document.getElementById("photoZoomValue");
+
+    const minimumZoom = Number(zoomSlider.min);
+
+    const maximumZoom = Number(zoomSlider.max);
+
+    const zoomPercentage = Math.min(
+        maximumZoom,
+        Math.max(minimumZoom, percentage)
+    );
+
+    rushIdState.zoom = zoomPercentage / 100;
+
+    zoomSlider.value = zoomPercentage;
+
+    zoomLabel.textContent = `${zoomPercentage}%`;
+
+    drawEditorCanvas();
+
+}
+
+/**
+ * Reset All Photo Adjustments
+ */
+function resetPhotoAdjustments() {
+
+    if (!rushIdState.originalImage) {
+        return;
+    }
+
+    resetImageState();
+
+    drawEditorCanvas();
 
 }

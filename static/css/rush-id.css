@@ -730,3 +730,94 @@
     font-size: 12px;
     line-height: 1.6;
 }
+
+/* =========================================
+   INTERACTIVE PHOTO EDITING TOOLS
+========================================= */
+
+.editor-tool-btn:not(:disabled) {
+    background: #ffffff;
+    color: #334155;
+
+    border-color: #e2e8f0;
+    cursor: pointer;
+}
+
+.editor-tool-btn:not(:disabled):hover {
+    background: #eff6ff;
+    color: #2563eb;
+
+    border-color: #93c5fd;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 3px 8px
+        rgba(37, 99, 235, 0.08);
+}
+
+.editor-tool-btn:not(:disabled):active {
+    transform: scale(0.95);
+    background: #dbeafe;
+}
+
+.editor-tool-btn:not(:disabled):focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.editor-tool-btn svg {
+    transition: transform 0.2s ease;
+}
+
+.editor-tool-btn:not(:disabled):hover svg {
+    transform: scale(1.12);
+}
+
+.editor-tool-btn:disabled {
+    background: #f8fafc;
+    color: #94a3b8;
+
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   INTERACTIVE ZOOM SLIDER
+========================================= */
+
+#photoZoom:not(:disabled) {
+    cursor: pointer;
+}
+
+#photoZoom::-webkit-slider-thumb {
+    background-color: var(--primary);
+}
+
+#photoZoom::-moz-range-thumb {
+    background-color: var(--primary);
+}
+
+#photoZoom:disabled::-webkit-slider-thumb {
+    background-color: #94a3b8;
+}
+
+#photoZoom:disabled::-moz-range-thumb {
+    background-color: #94a3b8;
+}
+
+.zoom-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 52px;
+    padding: 4px 8px;
+
+    background: #eff6ff;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+}
