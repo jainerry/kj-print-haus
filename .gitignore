@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+db.sqlite3-shm
+db.sqlite3-wal
+local_settings.py
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Uploaded Customer Photos
+media/
+uploads/
+
+# Generated Print Files
+exports/
+generated/
+temp/
+
+# Collected Static Files
+staticfiles/
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing and Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Python Build Files
+build/
+dist/
+*.egg-info/
