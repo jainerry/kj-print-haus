@@ -14,7 +14,7 @@
 
     <div class="app-card-body">
 
-        <fieldset disabled>
+        <fieldset>
 
             <!-- Paper Settings -->
             <div class="settings-section">
@@ -23,10 +23,11 @@
                     Paper Settings
                 </h3>
 
+                <!-- Paper Size -->
                 <div class="mb-3">
 
                     <label for="paperSize"
-                           class="form-label">
+                        class="form-label">
 
                         Paper Size
 
@@ -35,25 +36,61 @@
                     <select id="paperSize"
                             class="form-select">
 
-                        <option value="4r" selected>
-                            4R (4 × 6 in)
-                        </option>
+                        <optgroup label="Photo Paper">
 
-                        <option value="5r">
-                            5R (5 × 7 in)
-                        </option>
+                            <option value="3r">
+                                3R (3.5 × 5 in)
+                            </option>
 
-                        <option value="a4">
-                            A4 (210 × 297 mm)
-                        </option>
+                            <option value="4r" selected>
+                                4R (4 × 6 in)
+                            </option>
 
-                        <option value="letter">
-                            Letter (8.5 × 11 in)
-                        </option>
+                            <option value="5r">
+                                5R (5 × 7 in)
+                            </option>
 
-                        <option value="legal">
-                            Legal (8.5 × 14 in)
-                        </option>
+                            <option value="6r">
+                                6R (6 × 8 in)
+                            </option>
+
+                            <option value="8r">
+                                8R (8 × 10 in)
+                            </option>
+
+                        </optgroup>
+
+                        <optgroup label="Standard Paper">
+
+                            <option value="a6">
+                                A6 (105 × 148 mm)
+                            </option>
+
+                            <option value="a5">
+                                A5 (148 × 210 mm)
+                            </option>
+
+                            <option value="a4">
+                                A4 (210 × 297 mm)
+                            </option>
+
+                        </optgroup>
+
+                        <optgroup label="Bond Paper">
+
+                            <option value="letter">
+                                Short (8.5 × 11 in)
+                            </option>
+
+                            <option value="long">
+                                Long (8.5 × 13 in)
+                            </option>
+
+                            <option value="legal">
+                                Legal (8.5 × 14 in)
+                            </option>
+
+                        </optgroup>
 
                         <option value="custom">
                             Custom Size
@@ -64,34 +101,142 @@
                 </div>
 
 
+                <!-- Custom Paper Size -->
+                <div id="customPaperFields"
+                    class="custom-paper-fields mb-3"
+                    hidden>
+
+                    <div class="mb-3">
+
+                        <label for="customPaperUnit"
+                            class="form-label">
+
+                            Measurement Unit
+
+                        </label>
+
+                        <select id="customPaperUnit"
+                                class="form-select">
+
+                            <option value="mm">
+                                Millimeters (mm)
+                            </option>
+
+                            <option value="in">
+                                Inches (in)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="row g-2">
+
+                        <div class="col-6">
+
+                            <label for="customPaperWidth"
+                                class="form-label">
+
+                                Width
+
+                            </label>
+
+                            <input type="number"
+                                id="customPaperWidth"
+                                class="form-control"
+                                min="25.4"
+                                max="420"
+                                step="any"
+                                value="101.6">
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <label for="customPaperHeight"
+                                class="form-label">
+
+                                Height
+
+                            </label>
+
+                            <input type="number"
+                                id="customPaperHeight"
+                                class="form-control"
+                                min="25.4"
+                                max="420"
+                                step="any"
+                                value="152.4">
+
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            id="applyCustomPaperBtn"
+                            class="btn btn-outline-primary w-100 mt-3">
+
+                        <i data-lucide="check"></i>
+
+                        Apply Size
+
+                    </button>
+
+                </div>
+
+
+                <!-- Paper Validation -->
+                <div id="paperSizeError"
+                    class="paper-size-error mb-3"
+                    role="alert"
+                    hidden>
+                </div>
+
+
                 <!-- Orientation -->
                 <div>
 
-                    <label class="form-label">
+                    <div class="form-label">
                         Orientation
-                    </label>
+                    </div>
 
                     <div class="orientation-options">
 
                         <button type="button"
                                 class="orientation-btn active"
-                                data-orientation="portrait">
+                                data-orientation="portrait"
+                                aria-pressed="true">
 
                             <i data-lucide="rectangle-vertical"></i>
+
                             Portrait
 
                         </button>
 
                         <button type="button"
                                 class="orientation-btn"
-                                data-orientation="landscape">
+                                data-orientation="landscape"
+                                aria-pressed="false">
 
                             <i data-lucide="rectangle-horizontal"></i>
+
                             Landscape
 
                         </button>
 
                     </div>
+
+                </div>
+
+
+                <!-- Paper Dimensions -->
+                <div class="paper-dimension-info">
+
+                    <i data-lucide="ruler"></i>
+
+                    <span id="paperDimensionInfo">
+                        101.6 × 152.4 mm
+                    </span>
 
                 </div>
 
