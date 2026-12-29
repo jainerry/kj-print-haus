@@ -18,70 +18,83 @@
 {% block content %}
 
 <!-- Page Header -->
-<div class="page-header">
+<div class="rush-page-header">
 
-    <h1 class="page-title">
-        {{ page_title }}
-    </h1>
+    <div>
 
-    <p class="page-description">
-        Create professional ID photos and
-        print-ready layouts in minutes.
-    </p>
+        <h1 class="page-title">
+            {{ page_title }}
+        </h1>
+
+        <p class="page-description">
+            Create professional ID photos and
+            print-ready layouts.
+        </p>
+
+    </div>
+
+    <div class="rush-header-actions">
+
+        <button type="button"
+                class="btn btn-light border"
+                id="resetAllBtn"
+                disabled>
+
+            <i data-lucide="rotate-ccw"></i>
+            Reset
+
+        </button>
+
+        <button type="button"
+                class="btn btn-light border"
+                id="downloadBtn"
+                disabled>
+
+            <i data-lucide="download"></i>
+            Download
+
+        </button>
+
+        <button type="button"
+                class="btn btn-primary"
+                id="printBtn"
+                disabled>
+
+            <i data-lucide="printer"></i>
+            Print
+
+        </button>
+
+    </div>
 
 </div>
 
 
-<!-- Application Card -->
-<div class="app-card">
+<!-- Rush ID Workspace -->
+<div class="rush-workspace">
 
-    <div class="app-card-header">
+    <!-- Left Panel -->
+    <section class="rush-editor-panel">
 
-        <h2 class="app-card-title">
+        {% include 'rush_id/components/photo_editor.html' %}
 
-            <i data-lucide="printer"></i>
+    </section>
 
-            KJ Print Haus
 
-        </h2>
+    <!-- Center Panel -->
+    <section class="rush-preview-panel">
 
-    </div>
+        {% include 'rush_id/components/print_preview.html' %}
 
-    <div class="app-card-body">
+    </section>
 
-        <div class="text-center py-5">
 
-            <div class="mb-4">
+    <!-- Right Panel -->
+    <section class="rush-settings-panel">
 
-                <i data-lucide="image-plus"
-                   class="text-primary"
-                   style="width: 64px; height: 64px;">
-                </i>
+        {% include 'rush_id/components/layout_settings.html' %}
 
-            </div>
-
-            <h4 class="fw-semibold mb-3">
-                Rush ID Photo Generator
-            </h4>
-
-            <p class="text-secondary mb-4">
-                Upload your photo, select an ID size,
-                and generate a printable layout.
-            </p>
-
-            <button type="button"
-                    class="btn btn-primary"
-                    disabled>
-
-                <i data-lucide="upload"></i>
-
-                Upload Photo
-
-            </button>
-
-        </div>
-
-    </div>
+    </section>
 
 </div>
 

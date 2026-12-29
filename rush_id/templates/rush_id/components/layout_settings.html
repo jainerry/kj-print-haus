@@ -1,0 +1,271 @@
+<div class="app-card">
+
+    <div class="app-card-header">
+
+        <h2 class="app-card-title">
+
+            <i data-lucide="sliders-horizontal"></i>
+            Layout Settings
+
+        </h2>
+
+    </div>
+
+
+    <div class="app-card-body">
+
+        <fieldset disabled>
+
+            <!-- Paper Settings -->
+            <div class="settings-section">
+
+                <h3 class="section-label">
+                    Paper Settings
+                </h3>
+
+                <div class="mb-3">
+
+                    <label for="paperSize"
+                           class="form-label">
+
+                        Paper Size
+
+                    </label>
+
+                    <select id="paperSize"
+                            class="form-select">
+
+                        <option value="4r" selected>
+                            4R (4 × 6 in)
+                        </option>
+
+                        <option value="5r">
+                            5R (5 × 7 in)
+                        </option>
+
+                        <option value="a4">
+                            A4 (210 × 297 mm)
+                        </option>
+
+                        <option value="letter">
+                            Letter (8.5 × 11 in)
+                        </option>
+
+                        <option value="legal">
+                            Legal (8.5 × 14 in)
+                        </option>
+
+                        <option value="custom">
+                            Custom Size
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Orientation -->
+                <div>
+
+                    <label class="form-label">
+                        Orientation
+                    </label>
+
+                    <div class="orientation-options">
+
+                        <button type="button"
+                                class="orientation-btn active"
+                                data-orientation="portrait">
+
+                            <i data-lucide="rectangle-vertical"></i>
+                            Portrait
+
+                        </button>
+
+                        <button type="button"
+                                class="orientation-btn"
+                                data-orientation="landscape">
+
+                            <i data-lucide="rectangle-horizontal"></i>
+                            Landscape
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ID Settings -->
+            <div class="settings-section">
+
+                <h3 class="section-label">
+                    ID Photo Settings
+                </h3>
+
+                <div class="mb-3">
+
+                    <label for="idSize"
+                           class="form-label">
+
+                        Photo Size
+
+                    </label>
+
+                    <select class="form-select"
+                            id="idSize">
+
+                        <option value="1x1">
+                            1 × 1 inch
+                        </option>
+
+                        <option value="1.5x1.5">
+                            1.5 × 1.5 inches
+                        </option>
+
+                        <option value="2x2" selected>
+                            2 × 2 inches
+                        </option>
+
+                        <option value="passport">
+                            Passport (35 × 45 mm)
+                        </option>
+
+                        <option value="wallet">
+                            Wallet (2 × 3 inches)
+                        </option>
+
+                        <option value="custom">
+                            Custom Size
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="photoQuantity"
+                           class="form-label">
+
+                        Quantity
+
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="photoQuantity"
+                           min="1"
+                           value="2">
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline-primary w-100"
+                        id="addPhotoSizeBtn">
+
+                    <i data-lucide="plus"></i>
+                    Add Another Size
+
+                </button>
+
+            </div>
+
+
+            <!-- Spacing -->
+            <div class="settings-section">
+
+                <h3 class="section-label">
+                    Layout Spacing
+                </h3>
+
+                <div class="row g-2">
+
+                    <div class="col-6">
+
+                        <label for="paperMargin"
+                               class="form-label">
+
+                            Margin (mm)
+
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               id="paperMargin"
+                               min="0"
+                               step="0.5"
+                               value="3">
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <label for="photoSpacing"
+                               class="form-label">
+
+                            Gap (mm)
+
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               id="photoSpacing"
+                               min="0"
+                               step="0.5"
+                               value="2">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Additional Options -->
+            <div class="settings-section">
+
+                <h3 class="section-label">
+                    Additional Options
+                </h3>
+
+                <div class="form-check form-switch mb-3">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="cuttingGuides"
+                           checked>
+
+                    <label class="form-check-label"
+                           for="cuttingGuides">
+
+                        Cutting guides
+
+                    </label>
+
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="showBorders">
+
+                    <label class="form-check-label"
+                           for="showBorders">
+
+                        Photo borders
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </fieldset>
+
+    </div>
+
+</div>

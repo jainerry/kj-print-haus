@@ -1,0 +1,174 @@
+<div class="app-card">
+
+    <!-- Header -->
+    <div class="app-card-header">
+
+        <h2 class="app-card-title">
+
+            <i data-lucide="image"></i>
+            Photo Editor
+
+        </h2>
+
+    </div>
+
+
+    <!-- Body -->
+    <div class="app-card-body">
+
+        <!-- Upload Area -->
+        <div class="photo-upload-zone"
+             id="photoDropzone">
+
+            <div class="upload-icon">
+
+                <i data-lucide="cloud-upload"></i>
+
+            </div>
+
+            <h3 class="upload-title">
+                Upload Photo
+            </h3>
+
+            <p class="upload-description">
+                Drag and drop your photo here
+            </p>
+
+            <span class="upload-or">
+                or
+            </span>
+
+            <button type="button"
+                    class="btn btn-primary btn-sm"
+                    id="browsePhotoBtn"
+                    disabled>
+
+                <i data-lucide="folder-open"></i>
+                Browse Files
+
+            </button>
+
+            <p class="upload-formats">
+                JPG, PNG, WEBP
+            </p>
+
+        </div>
+
+
+        <!-- Editing Tools -->
+        <div class="editor-section">
+
+            <h3 class="section-label">
+                Editing Tools
+            </h3>
+
+            <div class="editor-tools">
+
+                <button type="button"
+                        class="editor-tool-btn"
+                        id="cropBtn"
+                        disabled>
+
+                    <i data-lucide="crop"></i>
+                    <span>Crop</span>
+
+                </button>
+
+                <button type="button"
+                        class="editor-tool-btn"
+                        id="rotateLeftBtn"
+                        disabled>
+
+                    <i data-lucide="rotate-ccw"></i>
+                    <span>Left</span>
+
+                </button>
+
+                <button type="button"
+                        class="editor-tool-btn"
+                        id="rotateRightBtn"
+                        disabled>
+
+                    <i data-lucide="rotate-cw"></i>
+                    <span>Right</span>
+
+                </button>
+
+                <button type="button"
+                        class="editor-tool-btn"
+                        id="flipHorizontalBtn"
+                        disabled>
+
+                    <i data-lucide="flip-horizontal"></i>
+                    <span>Flip H</span>
+
+                </button>
+
+                <button type="button"
+                        class="editor-tool-btn"
+                        id="flipVerticalBtn"
+                        disabled>
+
+                    <i data-lucide="flip-vertical"></i>
+                    <span>Flip V</span>
+
+                </button>
+
+                <button type="button"
+                        class="editor-tool-btn"
+                        id="resetPhotoBtn"
+                        disabled>
+
+                    <i data-lucide="refresh-cw"></i>
+                    <span>Reset</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Zoom -->
+        <div class="editor-section">
+
+            <div class="d-flex justify-content-between
+                        align-items-center mb-2">
+
+                <label for="photoZoom"
+                       class="section-label mb-0">
+
+                    Zoom
+
+                </label>
+
+                <span class="zoom-value"
+                      id="photoZoomValue">
+
+                    100%
+
+                </span>
+
+            </div>
+
+            <div class="zoom-controls">
+
+                <i data-lucide="zoom-out"></i>
+
+                <input type="range"
+                       class="form-range"
+                       id="photoZoom"
+                       min="10"
+                       max="300"
+                       value="100"
+                       disabled>
+
+                <i data-lucide="zoom-in"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

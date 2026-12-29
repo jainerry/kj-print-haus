@@ -1,0 +1,127 @@
+<div class="app-card preview-card">
+
+    <!-- Preview Header -->
+    <div class="app-card-header preview-header">
+
+        <h2 class="app-card-title">
+
+            <i data-lucide="scan"></i>
+            Print Preview
+
+        </h2>
+
+        <div class="preview-toolbar">
+
+            <button type="button"
+                    class="preview-tool-btn"
+                    id="previewZoomOut"
+                    title="Zoom out"
+                    aria-label="Zoom out"
+                    disabled>
+
+                <i data-lucide="minus"></i>
+
+            </button>
+
+            <span id="previewZoomValue">
+                Fit
+            </span>
+
+            <button type="button"
+                    class="preview-tool-btn"
+                    id="previewZoomIn"
+                    title="Zoom in"
+                    aria-label="Zoom in"
+                    disabled>
+
+                <i data-lucide="plus"></i>
+
+            </button>
+
+            <button type="button"
+                    class="preview-tool-btn"
+                    id="previewFit"
+                    title="Fit to screen"
+                    aria-label="Fit to screen"
+                    disabled>
+
+                <i data-lucide="maximize"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Preview Workspace -->
+    <div class="preview-workspace"
+         id="previewWorkspace">
+
+        <!-- Virtual Paper -->
+        <div class="preview-paper"
+             id="previewPaper">
+
+            <div class="paper-margin-guide">
+
+                <div class="paper-placeholder"
+                     id="paperPlaceholder">
+
+                    <div class="paper-placeholder-icon">
+
+                        <i data-lucide="image-plus"></i>
+
+                    </div>
+
+                    <h3>No photo selected</h3>
+
+                    <p>
+                        Upload a photo to preview
+                        your ID layout.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Preview Footer -->
+    <div class="preview-footer">
+
+        <div class="preview-info">
+
+            <i data-lucide="file"></i>
+
+            <span id="paperInfo">
+                4R · 4 × 6 in
+            </span>
+
+        </div>
+
+        <div class="preview-info">
+
+            <i data-lucide="layers"></i>
+
+            <span id="photoCount">
+                0 photos
+            </span>
+
+        </div>
+
+        <div class="preview-info">
+
+            <i data-lucide="scan-line"></i>
+
+            <span id="resolutionInfo">
+                300 DPI
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
