@@ -1,79 +1,95 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+{% extends 'layouts/base.html' %}
 
-    <title>KJ Print Haus - Rush ID Generator</title>
+{% load static %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+{% block title %}
+Rush ID Generator | KJ Print Haus
+{% endblock %}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
 
-        .container {
-            width: min(600px, 90%);
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
-        }
+{% block extra_css %}
 
-        h1 {
-            color: #2563eb;
-            margin-bottom: 10px;
-        }
+<link rel="stylesheet"
+      href="{% static 'css/rush-id.css' %}">
 
-        h2 {
-            color: #1e293b;
-        }
+{% endblock %}
 
-        p {
-            color: #64748b;
-            line-height: 1.6;
-        }
 
-        .status {
-            display: inline-block;
-            background: #dcfce7;
-            color: #15803d;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: bold;
-        }
-    </style>
-</head>
+{% block content %}
 
-<body>
+<!-- Page Header -->
+<div class="page-header">
 
-    <main class="container">
+    <h1 class="page-title">
+        Rush ID Generator
+    </h1>
 
-        <h1>KJ Print Haus</h1>
+    <p class="page-description">
+        Create professional ID photos and
+        print-ready layouts in minutes.
+    </p>
 
-        <h2>Rush ID Photo Generator</h2>
+</div>
 
-        <p>
-            Create professional ID photo layouts,
-            resize images, and generate print-ready files.
-        </p>
 
-        <div class="status">
-            Application Running Successfully
+<!-- Application Card -->
+<div class="app-card">
+
+    <div class="app-card-header">
+
+        <h2 class="app-card-title">
+
+            <i data-lucide="printer"></i>
+
+            KJ Print Haus
+
+        </h2>
+
+    </div>
+
+    <div class="app-card-body">
+
+        <div class="text-center py-5">
+
+            <div class="mb-4">
+
+                <i data-lucide="image-plus"
+                   class="text-primary"
+                   style="width: 64px; height: 64px;">
+                </i>
+
+            </div>
+
+            <h4 class="fw-semibold mb-3">
+                Rush ID Photo Generator
+            </h4>
+
+            <p class="text-secondary mb-4">
+                Upload your photo, select an ID size,
+                and generate a printable layout.
+            </p>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    disabled>
+
+                <i data-lucide="upload"></i>
+
+                Upload Photo
+
+            </button>
+
         </div>
 
-    </main>
+    </div>
 
-</body>
-</html>
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/rush-id.js' %}"></script>
+
+{% endblock %}

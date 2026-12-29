@@ -1,0 +1,224 @@
+/* =========================================
+   KJ PRINT HAUS
+   Global Styles
+========================================= */
+
+:root {
+    /* Brand Colors */
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #eff6ff;
+
+    /* Background */
+    --background: #f1f5f9;
+    --white: #ffffff;
+
+    /* Sidebar */
+    --sidebar-bg: #0f172a;
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 80px;
+
+    /* Navigation */
+    --navbar-height: 72px;
+
+    /* Typography */
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    /* Status Colors */
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+    --info: #0284c7;
+
+    /* Borders */
+    --border-color: #e2e8f0;
+    --border-radius: 12px;
+
+    /* Shadows */
+    --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+    /* Animation */
+    --transition: all 0.25s ease;
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background-color: var(--background);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* =========================================
+   APPLICATION LAYOUT
+========================================= */
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: var(--transition);
+}
+
+.page-content {
+    flex: 1;
+    padding: 28px;
+}
+
+/* =========================================
+   PAGE HEADINGS
+========================================= */
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.6px;
+}
+
+.page-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.app-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+.app-card-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.app-card-body {
+    padding: 20px;
+}
+
+.app-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.app-card-title svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 10px 16px;
+    transition: var(--transition);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-bg: var(--primary-hover);
+    --bs-btn-hover-border-color: var(--primary-hover);
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+.form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    min-height: 42px;
+    font-size: 14px;
+    border-radius: 8px;
+    border-color: var(--border-color);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    .page-content {
+        padding: 16px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .app-card-body {
+        padding: 16px;
+    }
+}
