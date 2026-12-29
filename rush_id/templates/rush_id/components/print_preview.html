@@ -60,12 +60,22 @@
 
         <!-- Virtual Paper -->
         <div class="preview-paper"
-             id="previewPaper">
+            id="previewPaper">
 
-            <div class="paper-margin-guide">
+            <!-- Printable Layout Canvas -->
+            <canvas id="printCanvas"
+                    width="1200"
+                    height="1800"
+                    aria-label="Printable ID photo layout"
+                    hidden>
+            </canvas>
+
+            <!-- Empty Preview -->
+            <div class="paper-margin-guide"
+                id="emptyPaperGuide">
 
                 <div class="paper-placeholder"
-                     id="paperPlaceholder">
+                    id="paperPlaceholder">
 
                     <div class="paper-placeholder-icon">
 

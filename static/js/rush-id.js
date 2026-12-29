@@ -344,6 +344,11 @@ function drawEditorCanvas() {
     );
 
     if (!image) {
+
+        if (typeof requestPrintPreviewUpdate === "function") {
+            requestPrintPreviewUpdate();
+        }
+
         return;
     }
 
@@ -398,6 +403,13 @@ function drawEditorCanvas() {
 
     // Restore canvas state
     context.restore();
+
+    // Synchronize with print preview
+    if (typeof requestPrintPreviewUpdate === "function") {
+
+        requestPrintPreviewUpdate();
+
+    }
 
 }
 
